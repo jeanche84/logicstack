@@ -56,7 +56,7 @@ The generated site works without JavaScript; JavaScript enhances live search, ca
 
 ## Configure once
 
-Edit `config/site.json`. `siteName`, `tagline`, and `siteUrl` propagate to templates, canonical URLs, OpenGraph, JSON-LD, feeds, and manifest URLs. Initial siteUrl is `https://logicstack.vercel.app`, per the requested deployment target. That hostname must be assigned to the deployed Vercel project; if unavailable, set the actual assigned origin and rebuild. SiteUrl supports a repository subpath for GitHub Pages.
+Edit `config/site.json`. `siteName`, `tagline`, and `siteUrl` propagate to templates, canonical URLs, OpenGraph, JSON-LD, feeds, and manifest URLs. Current siteUrl is `https://logicstack-virid.vercel.app`, the assigned production hostname. The originally requested `logicstack.vercel.app` is already in use. SiteUrl supports a repository subpath for GitHub Pages.
 
 `affiliateLinks` uses clean ordinary vendor homepage URLs for reclaim, motion, meetgeek, and notion. Replace them with approved affiliate tracking URLs when available. `affiliateNames` controls generated button labels. These values are public; no secret keys belong here. Any `<a data-affiliate="reclaim">` gets its href and sponsored/nofollow/blank attributes during compilation, so links work without JS.
 
