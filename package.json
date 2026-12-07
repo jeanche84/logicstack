@@ -1,0 +1,26 @@
+{
+  "name": "logicstack",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "pins": "node scripts/generate-pins.js",
+    "validate": "node scripts/validate.js",
+    "publish": "npm run build && npm run pins && npm run validate",
+    "test": "node --test scripts/pipeline.test.js",
+    "preview": "node scripts/preview.js"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.2.8",
+    "@resvg/resvg-js": "2.6.2",
+    "marked": "15.0.12",
+    "satori": "0.18.3",
+    "yaml": "2.8.2",
+    "cheerio": "1.1.2",
+    "csv-parse": "6.1.0"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "siteName": "LogicStack",
+  "siteUrl": "https://logicstack.vercel.app",
+  "tagline": "Objective comparisons and benchmarks for AI and productivity software",
+  "pinterestVerificationCode": "",
+  "pinterestWatermark": "logicstack.com",
+  "affiliateLinks": {
+    "reclaim": "https://reclaim.ai/",
+    "motion": "https://www.usemotion.com/",
+    "meetgeek": "https://meetgeek.ai/",
+    "notion": "https://www.notion.so/"
+  },
+  "affiliateNames": {
+    "reclaim": "Reclaim AI",
+    "motion": "Motion",
+    "meetgeek": "MeetGeek",
+    "notion": "Notion"
+  },
+  "pinterestBoards": {
+    "Calendar & Focus": "AI Calendars & Focus",
+    "Meeting Notes": "AI Meeting Notes",
+    "Content & Video": "AI Content & Video"
+  }
+}
