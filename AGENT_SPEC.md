@@ -85,3 +85,9 @@ For a software comparison include a quick verdict, comparison table, supported p
 7. Push to main only when the agent's task authorizes publishing. The GitHub workflow compiles, validates, tests, and deploys dist to GitHub Pages; a connected Vercel Git project builds with the same publish command.
 
 `npm run publish` is a local build/validation command, not an npm registry upload or automatic Git push. No Pinterest API posting occurs. Deploy Pins first, then import the CSV into Pinterest Business. User login, domain ownership, and account-specific approvals remain external prerequisites.
+
+## Scheduled autonomous publishing
+
+A LogicStack cron run is authorized to add exactly one new article and register new tool keys. Use a Quick Verdict box, a Markdown table, exactly three `##` deep dives, and a `pin_hook` of 1–11 words. Do not alter existing article files, existing affiliate destinations, or unrelated settings. Run `node scripts/auto-publish-guard.js`; do not commit/push separately. The guard builds and tests before committing. It refuses staged/unrelated work, holds a process lock, and restores failed drafts/config registrations only after confirming the working tree has not changed concurrently. If blocked, report the failure and preserve unrelated work.
+
+`--dry-run` (or the private `.git/logicstack-auto-publish-dry-run` marker used for scheduler testing) runs all checks but does not commit, push, roll back, or deploy. Results are saved to `.git/logicstack-auto-publish-last-run.json`. A successful normal run also deploys the canonical site when this checkout is linked to Vercel; otherwise GitHub Pages still deploys from the push. Git/network/deployment errors preserve any completed commit for recovery; never hard-reset or force-push.

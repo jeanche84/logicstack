@@ -11,7 +11,7 @@
     "pins": "node scripts/generate-pins.js",
     "validate": "node scripts/validate.js",
     "publish": "npm run build && npm run pins && npm run validate",
-    "test": "node --test scripts/pipeline.test.js",
+    "test": "node --test scripts/pipeline.test.js scripts/auto-publish-guard.test.js",
     "preview": "node scripts/preview.js"
   },
   "dependencies": {

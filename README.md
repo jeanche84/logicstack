@@ -99,3 +99,13 @@ Connect the repo; the included config sets `npm run publish` and publish directo
 ## Reproducibility and limits
 
 Commit package-lock.json. Native resvg is a prebuilt npm package for common macOS/Linux/Windows platforms; builds use no database or network after dependency installation. CI uses Node 22 Linux. Product facts are dated in each article, not refreshed by a rebuild. Validation checks local destinations and declared affiliate mappings, not external vendor uptime or tracking-account eligibility. Account login, repository setup, and hosting access are required for deployment.
+
+## Autonomous publishing guard
+
+`node scripts/auto-publish-guard.js` validates with `npm run publish` and `npm test`, enforces one new article and the scheduled article format, then adds/commits/pushes to main. The commit message is `chore(auto): publish new comparison article`. If this checkout is linked to Vercel, it then deploys there using the existing CLI login; GitHub Pages deploys automatically on push.
+
+Only one new Markdown draft and additions to affiliateLinks/affiliateNames are eligible. Staged, unrelated, existing-article, and concurrent edits are preserved and rejected. On validation failure, the guard uses `git checkout -- .` and `git clean -fd content/articles/` only after proving the rollback is confined to that draft/config. It rebuilds the previous valid sources afterward. Push/deployment failures do not discard a completed commit.
+
+`node scripts/auto-publish-guard.js --dry-run` runs validation without Git mutations or deployment. The scheduler test can equivalently use the private `.git/logicstack-auto-publish-dry-run` marker. The last guard receipt lives in `.git/logicstack-auto-publish-last-run.json`. A lock prevents simultaneous guard runs, and dead-process locks are reclaimed.
+
+The OpenClaw job uses `0 9 */2 * *` in America/Los_Angeles, with no time staggering. This is 09:00 on odd-numbered calendar days; month boundaries can produce a one-day interval, so it is not an exact 48-hour timer. The local machine, OpenClaw gateway, model authentication, GitHub credentials, and Vercel login must remain available. A successful build proves format and asset correctness, not the truth of an LLM's product claims; the agent must still research current primary sources under AGENT_SPEC.md.
