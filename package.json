@@ -12,7 +12,9 @@
     "validate": "node scripts/validate.js",
     "publish": "npm run build && npm run pins && npm run validate",
     "test": "node --test scripts/pipeline.test.js scripts/auto-publish-guard.test.js",
-    "preview": "node scripts/preview.js"
+    "preview": "node scripts/preview.js",
+    "audit-links": "node scripts/affiliate-audit.js",
+    "set-link": "node scripts/set-affiliate.js"
   },
   "dependencies": {
     "@fontsource/inter": "5.2.8",

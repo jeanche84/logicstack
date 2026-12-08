@@ -109,3 +109,9 @@ Only one new Markdown draft and additions to affiliateLinks/affiliateNames are e
 `node scripts/auto-publish-guard.js --dry-run` runs validation without Git mutations or deployment. The scheduler test can equivalently use the private `.git/logicstack-auto-publish-dry-run` marker. The last guard receipt lives in `.git/logicstack-auto-publish-last-run.json`. A lock prevents simultaneous guard runs, and dead-process locks are reclaimed.
 
 The OpenClaw job uses `0 9 */2 * *` in America/Los_Angeles, with no time staggering. This is 09:00 on odd-numbered calendar days; month boundaries can produce a one-day interval, so it is not an exact 48-hour timer. The local machine, OpenClaw gateway, model authentication, GitHub credentials, and Vercel login must remain available. A successful build proves format and asset correctness, not the truth of an LLM's product claims; the agent must still research current primary sources under AGENT_SPEC.md.
+
+## Affiliate monetization
+
+- `npm run audit-links` ranks unmonetized/unrecognized destinations by unique article count (frontmatter CTAs and explicit `data-affiliate` links are counted once per article). Detection is heuristic: UTM tags alone do not establish affiliate tracking, and custom tracking paths can need manual review. Suggested `/affiliates` routes and PartnerStack searches are discovery shortcuts, not verified program eligibility.
+- `npm run set-link -- <slug> '<approved-https-url>'` updates an existing tool, builds, tests, commits only `config/site.json`, and pushes to `origin main`. Quote URLs containing shell characters such as `&`. Omit arguments for interactive prompts.
+- The helper requires a clean main branch matching origin/main. Build/test failures stop before committing; push failures retain the local commit for inspection/retry. It never force-pushes or includes unrelated changes. No affiliate URL is changed until you supply one.
