@@ -56,13 +56,13 @@ The generated site works without JavaScript; JavaScript enhances live search, ca
 
 ## Configure once
 
-Edit `config/site.json`. `siteName`, `tagline`, and `siteUrl` propagate to templates, canonical URLs, OpenGraph, JSON-LD, feeds, and manifest URLs. Current siteUrl is `https://logicstack-virid.vercel.app`, the assigned production hostname. The originally requested `logicstack.vercel.app` is already in use. SiteUrl supports a repository subpath for GitHub Pages.
+Edit `config/site.json`. `siteName`, `tagline`, and `siteUrl` propagate to templates, canonical URLs, OpenGraph, JSON-LD, feeds, and manifest URLs. Current siteUrl is `https://uselogicstack.com`. Both the apex and www hostnames are attached to the Vercel project. The fallback Vercel hostname is `https://logicstack-virid.vercel.app`. SiteUrl supports a repository subpath for GitHub Pages.
 
 `affiliateLinks` uses clean ordinary vendor homepage URLs for reclaim, motion, meetgeek, and notion. Replace them with approved affiliate tracking URLs when available. `affiliateNames` controls generated button labels. These values are public; no secret keys belong here. Any `<a data-affiliate="reclaim">` gets its href and sponsored/nofollow/blank attributes during compilation, so links work without JS.
 
 Leave `pinterestVerificationCode` empty until you have the code. When set, every page includes `<meta name="p:domain_verify" content="...">`. Enter only the code, not the whole meta tag. Rebuild and deploy, then finish claiming the website in Pinterest. The verification code is public metadata.
 
-`pinterestBoards` maps exact category strings to board names. New configured categories automatically appear as homepage filters. `pinterestWatermark` controls the Pin footer branding (currently `logicstack.com` as requested); it does not change destination URLs. Change it to `logicstack.vercel.app` if you want the visual watermark to match the temporary host.
+`pinterestBoards` maps exact category strings to board names. New configured categories automatically appear as homepage filters. `pinterestWatermark` controls the Pin footer branding (currently `uselogicstack.com`); it does not change destination URLs. The watermark matches the canonical custom domain.
 
 ## Add an article
 
