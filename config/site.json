@@ -8,13 +8,27 @@
     "reclaim": "https://reclaim.ai/",
     "motion": "https://www.usemotion.com/",
     "meetgeek": "https://meetgeek.ai/",
-    "notion": "https://www.notion.so/"
+    "notion": "https://www.notion.so/",
+    "otter": "https://otter.ai/",
+    "fireflies": "https://fireflies.ai/",
+    "castmagic": "https://www.castmagic.io/",
+    "descript": "https://www.descript.com/",
+    "obsidian": "https://obsidian.md/",
+    "elevenlabs": "https://elevenlabs.io/",
+    "murf": "https://murf.ai/"
   },
   "affiliateNames": {
     "reclaim": "Reclaim AI",
     "motion": "Motion",
     "meetgeek": "MeetGeek",
-    "notion": "Notion"
+    "notion": "Notion",
+    "otter": "Otter",
+    "fireflies": "Fireflies",
+    "castmagic": "Castmagic",
+    "descript": "Descript",
+    "obsidian": "Obsidian",
+    "elevenlabs": "ElevenLabs",
+    "murf": "Murf AI"
   },
   "pinterestBoards": {
     "Calendar & Focus": "AI Calendars & Focus",
