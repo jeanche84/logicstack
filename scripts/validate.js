@@ -49,6 +49,10 @@ for(const a of articles){
 const sitemap=load(await read('sitemap.xml'),{xml:true});
 assert(sitemap('parsererror').length===0&&sitemap('url').length===pages.length,'Sitemap URL count mismatch');
 for(const p of pages)assert(sitemap('loc').toArray().some(n=>sitemap(n).text()===publicURL(p==='index.html'?'':p)),'Missing sitemap URL '+p);
+for(const file of (await readdir(join(root,'public'))).filter(f=>/^google[a-z0-9]+\.html$/.test(f))){
+  const proof=await read(file);
+  assert(proof.trim()===`google-site-verification: ${file}`,`${file}: incorrect verification file content`);
+}
 const robots=await read('robots.txt');
 assert(robots.split(/\r?\n/).some(line=>line.trim()===`Sitemap: ${publicURL('sitemap.xml')}`),'robots.txt must reference the root sitemap');
 const rss=load(await read('rss.xml'),{xml:true});assert(rss('rss').attr('version')==='2.0'&&rss('item').length===articles.length,'RSS item count mismatch');

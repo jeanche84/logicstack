@@ -30,6 +30,7 @@ for (const file of ['index.html','disclosure.html'])outputs.set(file,finish(subs
 for(const [path,html] of outputs){await writeFile(join(dist,path),html);console.log('Built dist/'+path);}
 for(const file of await readdir(join(dist,'articles')))if(file.endsWith('.html')&&!outputs.has('articles/'+file))await unlink(join(dist,'articles',file));
 await cp(join(root,'assets'),join(dist,'assets'),{recursive:true});
+await cp(join(root,'public'),dist,{recursive:true});
 await writeFile(join(dist,'.nojekyll'),'');
 const urls=[{path:'',updated:null},{path:'disclosure.html',updated:null},...articles.map(a=>({path:`articles/${a.slug}.html`,updated:a.updated}))];
 await writeFile(join(dist,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>`<url><loc>${esc(publicURL(u.path))}</loc>${u.updated?`<lastmod>${u.updated}</lastmod>`:''}</url>`).join('')+'</urlset>\n');

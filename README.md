@@ -117,3 +117,5 @@ The OpenClaw job uses `0 9 */2 * *` in America/Los_Angeles, with no time stagger
 - The helper requires a clean main branch matching origin/main. Build/test failures stop before committing; push failures retain the local commit for inspection/retry. It never force-pushes or includes unrelated changes. No affiliate URL is changed until you supply one.
 
 Google Search Console verification is configured with `googleVerificationCode` in `config/site.json` (code only). The build includes its `google-site-verification` meta tag in every HTML page’s head. `dist/sitemap.xml` is served at `/sitemap.xml` and referenced by the generated `robots.txt`; validation checks both.
+
+Google HTML verification files live in `public/` and are copied to the site root on every build. Keep these files after verification succeeds. HTML-file verification and HTML-meta-tag verification are separate Search Console methods.
