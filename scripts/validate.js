@@ -14,6 +14,8 @@ for(const [path,$] of htmls){
   assert($('link[rel="canonical"]').attr('href')===publicURL(path==='index.html'?'':path),`${path}: canonical mismatch`);
   const verify=$('meta[name="p:domain_verify"]');
   assert(config.pinterestVerificationCode.trim()?verify.length===1&&verify.attr('content')===config.pinterestVerificationCode.trim():verify.length===0,`${path}: verification metadata mismatch`);
+  const googleVerify=$('head meta[name="google-site-verification"]');
+  assert(config.googleVerificationCode.trim()?googleVerify.length===1&&googleVerify.attr('content')===config.googleVerificationCode.trim():googleVerify.length===0,`${path}: Google verification metadata mismatch`);
   const ids=new Set();$('[id]').each((_,el)=>{const id=$(el).attr('id');assert(!ids.has(id),`${path}: duplicate ID ${id}`);ids.add(id);});
   $('[data-affiliate]').each((_,el)=>{
     const a=$(el),slug=a.attr('data-affiliate');
@@ -47,6 +49,8 @@ for(const a of articles){
 const sitemap=load(await read('sitemap.xml'),{xml:true});
 assert(sitemap('parsererror').length===0&&sitemap('url').length===pages.length,'Sitemap URL count mismatch');
 for(const p of pages)assert(sitemap('loc').toArray().some(n=>sitemap(n).text()===publicURL(p==='index.html'?'':p)),'Missing sitemap URL '+p);
+const robots=await read('robots.txt');
+assert(robots.split(/\r?\n/).some(line=>line.trim()===`Sitemap: ${publicURL('sitemap.xml')}`),'robots.txt must reference the root sitemap');
 const rss=load(await read('rss.xml'),{xml:true});assert(rss('rss').attr('version')==='2.0'&&rss('item').length===articles.length,'RSS item count mismatch');
 for(const a of articles)assert(rss('item > link').toArray().some(n=>rss(n).text()===publicURL(`articles/${a.slug}.html`)),'Missing RSS article '+a.slug);
 const rows=parse(await read('pins/pinterest-upload-manifest.csv'),{columns:true,skip_empty_lines:true,bom:true});

@@ -15,6 +15,7 @@ export function validateConfig(c = config) {
   for (const key of ['siteName','siteUrl','tagline']) if (typeof c[key] !== 'string' || !c[key].trim()) throw new Error(`site.json: ${key} is required.`);
   const base=validHttpURL(c.siteUrl);
   if (base.search || base.hash) throw new Error('siteUrl cannot have a query string or fragment.');
+  if (typeof c.googleVerificationCode !== 'string') throw new Error('googleVerificationCode must be a string.');
   if (typeof c.pinterestVerificationCode !== 'string') throw new Error('pinterestVerificationCode must be a string.');
   if (!c.affiliateLinks || Array.isArray(c.affiliateLinks) || typeof c.affiliateLinks !== 'object') throw new Error('affiliateLinks must be a slug -> URL map.');
   for (const [slug,value] of Object.entries(c.affiliateLinks)) {
@@ -69,4 +70,8 @@ export async function readArticles(directory=join(root,'content/articles')) {
 }
 export function verificationTag(c = config) {
   return c.pinterestVerificationCode.trim() ? `<meta name="p:domain_verify" content="${escapeHTML(c.pinterestVerificationCode.trim())}" />` : '';
+}
+
+export function googleVerificationTag(c = config) {
+  return c.googleVerificationCode.trim() ? `<meta name="google-site-verification" content="${escapeHTML(c.googleVerificationCode.trim())}" />` : '';
 }

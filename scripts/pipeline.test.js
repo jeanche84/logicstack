@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parse } from 'csv-parse/sync';
-import { config,parseArticle,verificationTag,publicURL,jsonForHTML } from './content.js';
+import { config,parseArticle,verificationTag,googleVerificationTag,validateConfig,publicURL,jsonForHTML } from './content.js';
 import { renderContent,injectAffiliates } from './html.js';
 import { csvCell,manifestRows,pinTree } from './generate-pins.js';
 import { load } from 'cheerio';
@@ -40,4 +40,11 @@ test('manifest produces two rows, hook fallback, valid public URLs and bounded t
  const rows=manifestRows([a]);assert.equal(rows.length,2);assert.equal(rows[1][0],a.excerpt.slice(0,99).trimEnd()+'…');
  for(const row of rows){assert.ok(Array.from(row[0]).length<=100);assert.ok(Array.from(row[4]).length<=500);assert.equal(row[3],'');assert.equal(row[5],publicURL('articles/example-guide.html'));assert.ok(row[1].includes('/pins/example-guide-pin-'));}
  assert.notDeepEqual(pinTree(a,1),pinTree(a,2));
+});
+
+test('Google verification is optional, trimmed, escaped, and validated',()=>{
+ assert.equal(googleVerificationTag({...config,googleVerificationCode:''}),'');
+ assert.equal(googleVerificationTag({...config,googleVerificationCode:'  code  '}),'<meta name="google-site-verification" content="code" />');
+ assert.match(googleVerificationTag({...config,googleVerificationCode:'a"<b'}),/a&quot;&lt;b/);
+ assert.throws(()=>validateConfig({...config,googleVerificationCode:42}),/googleVerificationCode/);
 });

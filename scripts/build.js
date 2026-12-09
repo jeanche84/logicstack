@@ -1,10 +1,10 @@
 import { readFile,writeFile,mkdir,readdir,cp,unlink } from 'node:fs/promises';
 import { join } from 'node:path';
-import { config as c,root,readArticles,escapeHTML as esc,jsonForHTML,publicURL,verificationTag } from './content.js';
+import { config as c,root,readArticles,escapeHTML as esc,jsonForHTML,publicURL,verificationTag,googleVerificationTag } from './content.js';
 import { renderContent,injectAffiliates } from './html.js';
 const articles=await readArticles();
 const dist=join(root,'dist');
-const common={brand:esc(c.siteName),tagline:esc(c.tagline),url:esc(c.siteUrl.replace(/\/$/,'')),pinterestVerification:verificationTag()};
+const common={brand:esc(c.siteName),tagline:esc(c.tagline),url:esc(c.siteUrl.replace(/\/$/,'')),pinterestVerification:verificationTag(),googleVerification:googleVerificationTag()};
 const substitute=(text,values)=>text.replace(/\{\{(\w+)\}\}/g,(token,key)=>Object.hasOwn(values,key)?values[key]:token);
 function finish(text) {
   text=substitute(text,common);
